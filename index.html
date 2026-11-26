@@ -14,11 +14,14 @@
     <link rel="stylesheet" href="/neurochessai-demo/static/atelier.css">
     <link rel="stylesheet" href="/neurochessai-demo/static/atelier-motion.css">
     <link rel="stylesheet" href="/neurochessai-demo/static/board3d.css">
-    <script type="module" src="/neurochessai-demo/static/board3d.js"></script>
+    <link rel="modulepreload" href="/neurochessai-demo/static/board3d.js" fetchpriority="low">
+    <link rel="modulepreload" href="/neurochessai-demo/static/vendor/three/three.module.min.js" fetchpriority="low">
+    <link rel="modulepreload" href="/neurochessai-demo/static/vendor/three/three.core.min.js" fetchpriority="low">
     <script src="/neurochessai-demo/static/motion.js" defer></script>
     <script src="/neurochessai-demo/static/site.js" defer>
     </script>
 
+    <script src="/neurochessai-demo/static/board-loader.js" defer></script>
     <script src="/neurochessai-demo/static/vendor/gsap/gsap.min.js" defer></script>
     <script src="/neurochessai-demo/static/vendor/gsap/ScrollTrigger.min.js" defer></script>
     <script src="/neurochessai-demo/static/vendor/gsap/SplitText.min.js" defer></script>
@@ -58,24 +61,89 @@
     </div>
     <div class="studio-board-column">
       <svg class="hero-orbit" viewBox="0 0 800 700" aria-hidden="true"><path d="M70 650C-60 200 140-110 540 60S940 660 400 680"/><circle cx="540" cy="60" r="4"/></svg>
-      <div class="board-caption"><span>Учебный пример · игра чёрных</span><span data-hero-label>3… Nf6?</span></div>
+      <div class="board-caption"><span>Учебный пример · игра чёрных</span><span data-hero-label>3. Qh5 · ход чёрных</span></div>
       <div class="studio-board-mount">
         <div class="board-frame">
-          <div class="chess-board" data-hero-board role="img" aria-label="Учебная шахматная позиция"></div>
+          <div class="chess-board" data-hero-board data-fen="r1bqkbnr/pppp1ppp/2n5/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR b KQkq - 3 3" data-state="base" role="img" aria-label="Учебная шахматная позиция перед ходом чёрных 3… Nf6">
+            <span class="square" aria-hidden="true"><svg viewBox="0 0 64 64" class="piece black"><use href="#piece-r"/></svg><span class="coordinate rank">8</span></span>
+            <span class="square dark" aria-hidden="true"></span>
+            <span class="square" aria-hidden="true"><svg viewBox="0 0 64 64" class="piece black"><use href="#piece-b"/></svg></span>
+            <span class="square dark" aria-hidden="true"><svg viewBox="0 0 64 64" class="piece black"><use href="#piece-q"/></svg></span>
+            <span class="square" aria-hidden="true"><svg viewBox="0 0 64 64" class="piece black"><use href="#piece-k"/></svg></span>
+            <span class="square dark" aria-hidden="true"><svg viewBox="0 0 64 64" class="piece black"><use href="#piece-b"/></svg></span>
+            <span class="square" aria-hidden="true"><svg viewBox="0 0 64 64" class="piece black"><use href="#piece-n"/></svg></span>
+            <span class="square dark" aria-hidden="true"><svg viewBox="0 0 64 64" class="piece black"><use href="#piece-r"/></svg></span>
+            <span class="square dark" aria-hidden="true"><svg viewBox="0 0 64 64" class="piece black"><use href="#piece-p"/></svg><span class="coordinate rank">7</span></span>
+            <span class="square" aria-hidden="true"><svg viewBox="0 0 64 64" class="piece black"><use href="#piece-p"/></svg></span>
+            <span class="square dark" aria-hidden="true"><svg viewBox="0 0 64 64" class="piece black"><use href="#piece-p"/></svg></span>
+            <span class="square" aria-hidden="true"><svg viewBox="0 0 64 64" class="piece black"><use href="#piece-p"/></svg></span>
+            <span class="square dark" aria-hidden="true"></span>
+            <span class="square" aria-hidden="true"><svg viewBox="0 0 64 64" class="piece black"><use href="#piece-p"/></svg></span>
+            <span class="square dark" aria-hidden="true"><svg viewBox="0 0 64 64" class="piece black"><use href="#piece-p"/></svg></span>
+            <span class="square" aria-hidden="true"><svg viewBox="0 0 64 64" class="piece black"><use href="#piece-p"/></svg></span>
+            <span class="square" aria-hidden="true"><span class="coordinate rank">6</span></span>
+            <span class="square dark" aria-hidden="true"></span>
+            <span class="square" aria-hidden="true"><svg viewBox="0 0 64 64" class="piece black"><use href="#piece-n"/></svg></span>
+            <span class="square dark" aria-hidden="true"></span>
+            <span class="square" aria-hidden="true"></span>
+            <span class="square dark" aria-hidden="true"></span>
+            <span class="square" aria-hidden="true"></span>
+            <span class="square dark" aria-hidden="true"></span>
+            <span class="square dark" aria-hidden="true"><span class="coordinate rank">5</span></span>
+            <span class="square" aria-hidden="true"></span>
+            <span class="square dark" aria-hidden="true"></span>
+            <span class="square" aria-hidden="true"></span>
+            <span class="square dark" aria-hidden="true"><svg viewBox="0 0 64 64" class="piece black"><use href="#piece-p"/></svg></span>
+            <span class="square" aria-hidden="true"></span>
+            <span class="square dark" aria-hidden="true"></span>
+            <span class="square" aria-hidden="true"><svg viewBox="0 0 64 64" class="piece white"><use href="#piece-q"/></svg></span>
+            <span class="square" aria-hidden="true"><span class="coordinate rank">4</span></span>
+            <span class="square dark" aria-hidden="true"></span>
+            <span class="square" aria-hidden="true"><svg viewBox="0 0 64 64" class="piece white"><use href="#piece-b"/></svg></span>
+            <span class="square dark" aria-hidden="true"></span>
+            <span class="square" aria-hidden="true"><svg viewBox="0 0 64 64" class="piece white"><use href="#piece-p"/></svg></span>
+            <span class="square dark" aria-hidden="true"></span>
+            <span class="square" aria-hidden="true"></span>
+            <span class="square dark" aria-hidden="true"></span>
+            <span class="square dark" aria-hidden="true"><span class="coordinate rank">3</span></span>
+            <span class="square" aria-hidden="true"></span>
+            <span class="square dark" aria-hidden="true"></span>
+            <span class="square" aria-hidden="true"></span>
+            <span class="square dark" aria-hidden="true"></span>
+            <span class="square" aria-hidden="true"></span>
+            <span class="square dark" aria-hidden="true"></span>
+            <span class="square" aria-hidden="true"></span>
+            <span class="square" aria-hidden="true"><svg viewBox="0 0 64 64" class="piece white"><use href="#piece-p"/></svg><span class="coordinate rank">2</span></span>
+            <span class="square dark" aria-hidden="true"><svg viewBox="0 0 64 64" class="piece white"><use href="#piece-p"/></svg></span>
+            <span class="square" aria-hidden="true"><svg viewBox="0 0 64 64" class="piece white"><use href="#piece-p"/></svg></span>
+            <span class="square dark" aria-hidden="true"><svg viewBox="0 0 64 64" class="piece white"><use href="#piece-p"/></svg></span>
+            <span class="square" aria-hidden="true"></span>
+            <span class="square dark" aria-hidden="true"><svg viewBox="0 0 64 64" class="piece white"><use href="#piece-p"/></svg></span>
+            <span class="square" aria-hidden="true"><svg viewBox="0 0 64 64" class="piece white"><use href="#piece-p"/></svg></span>
+            <span class="square dark" aria-hidden="true"><svg viewBox="0 0 64 64" class="piece white"><use href="#piece-p"/></svg></span>
+            <span class="square dark" aria-hidden="true"><svg viewBox="0 0 64 64" class="piece white"><use href="#piece-r"/></svg><span class="coordinate rank">1</span><span class="coordinate file">a</span></span>
+            <span class="square" aria-hidden="true"><svg viewBox="0 0 64 64" class="piece white"><use href="#piece-n"/></svg><span class="coordinate file">b</span></span>
+            <span class="square dark" aria-hidden="true"><svg viewBox="0 0 64 64" class="piece white"><use href="#piece-b"/></svg><span class="coordinate file">c</span></span>
+            <span class="square" aria-hidden="true"><span class="coordinate file">d</span></span>
+            <span class="square dark" aria-hidden="true"><svg viewBox="0 0 64 64" class="piece white"><use href="#piece-k"/></svg><span class="coordinate file">e</span></span>
+            <span class="square" aria-hidden="true"><span class="coordinate file">f</span></span>
+            <span class="square dark" aria-hidden="true"><svg viewBox="0 0 64 64" class="piece white"><use href="#piece-n"/></svg><span class="coordinate file">g</span></span>
+            <span class="square" aria-hidden="true"><svg viewBox="0 0 64 64" class="piece white"><use href="#piece-r"/></svg><span class="coordinate file">h</span></span>
+          </div>
           <svg data-hero-vectors viewBox="0 0 800 800" aria-hidden="true"><path data-threat-line/><circle data-threat-target/></svg>
         </div>
       </div>
       <div class="hero-switch" role="group" aria-label="Сравнить ходы">
-        <button type="button" data-hero-state="played" aria-pressed="true"><span>01</span> Ход</button>
+        <button type="button" data-hero-state="played" aria-pressed="false"><span>01</span> Ход</button>
         <button type="button" data-hero-state="mate" aria-pressed="false"><span>02</span> Угроза</button>
         <button type="button" data-hero-state="better" aria-pressed="false"><span>03</span> Защита</button>
       </div>
-      <noscript><p class="noscript-note">После 1. e4 e5 2. Bc4 Nc6 3. Qh5 Nf6? следует 4. Qxf7#. Ход 3… g6 защищает от этой угрозы. Включите JavaScript для доски.</p></noscript>
+      <noscript><p class="noscript-note">После 1. e4 e5 2. Bc4 Nc6 3. Qh5 Nf6? следует 4. Qxf7#. Ход 3… g6 защищает от этой угрозы. Для переключения ходов включите JavaScript.</p></noscript>
     <aside class="studio-note" aria-label="Объяснение учебной позиции">
       <div class="note-rule" aria-hidden="true"><span></span></div>
-      <h2 data-hero-title>Угроза осталась незамеченной</h2>
-      <p data-hero-comment>Конь вышел в игру, но белые могут поставить мат на f7.</p>
-      <span class="scene-progress" data-hero-progress>1 из 3 · Ход в партии</span>
+      <h2 data-hero-title>Ферзь и слон смотрят на f7</h2>
+      <p data-hero-comment>Белые угрожают матом. Посмотрим, что меняет ответ чёрных.</p>
+      <span class="scene-progress" data-hero-progress>Перед выбором хода</span>
     </aside>
       <button type="button" class="scene-play" data-hero-play aria-pressed="false">Показать в движении</button>
     </div>
@@ -194,6 +262,6 @@
         </symbol>
       </defs>
     </svg>
-    <script type="application/json" id="demo-data">{"alternative": {"comment": "\u041f\u0435\u0448\u043a\u0430 \u043f\u0435\u0440\u0435\u043a\u0440\u044b\u0432\u0430\u0435\u0442 \u0434\u0438\u0430\u0433\u043e\u043d\u0430\u043b\u044c h5\u2013f7 \u0438 \u043d\u0430\u043f\u0430\u0434\u0430\u0435\u0442 \u043d\u0430 \u0444\u0435\u0440\u0437\u044f.", "fen": "r1bqkbnr/pppp1p1p/2n3p1/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR w KQkq - 0 4", "label": "3\u2026 g6"}, "headers": {"black": "\u0427\u0451\u0440\u043d\u044b\u0435", "result": "1-0", "white": "\u0411\u0435\u043b\u044b\u0435"}, "initial_fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1", "move_count": 7, "moves": [{"comment": "", "fen": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1", "kind": "normal", "move_number": 1, "san": "e4", "side": "white"}, {"comment": "", "fen": "rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2", "kind": "normal", "move_number": 1, "san": "e5", "side": "black"}, {"comment": "", "fen": "rnbqkbnr/pppp1ppp/8/4p3/2B1P3/8/PPPP1PPP/RNBQK1NR b KQkq - 1 2", "kind": "normal", "move_number": 2, "san": "Bc4", "side": "white"}, {"comment": "", "fen": "r1bqkbnr/pppp1ppp/2n5/4p3/2B1P3/8/PPPP1PPP/RNBQK1NR w KQkq - 2 3", "kind": "normal", "move_number": 2, "san": "Nc6", "side": "black"}, {"comment": "", "fen": "r1bqkbnr/pppp1ppp/2n5/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR b KQkq - 3 3", "kind": "normal", "move_number": 3, "san": "Qh5", "side": "white"}, {"comment": "3\u2026\u041af6 \u043e\u0441\u0442\u0430\u0432\u043b\u044f\u0435\u0442 \u043f\u0435\u0448\u043a\u0443 f7 \u043f\u043e\u0434 \u0434\u0432\u043e\u0439\u043d\u044b\u043c \u043d\u0430\u043f\u0430\u0434\u0435\u043d\u0438\u0435\u043c \u0444\u0435\u0440\u0437\u044f \u0438 \u0441\u043b\u043e\u043d\u0430. \u0411\u0435\u043b\u044b\u0435 \u043c\u043e\u0433\u0443\u0442 \u0441\u044b\u0433\u0440\u0430\u0442\u044c \u0424xf7#. \u0425\u043e\u0434 3\u2026g6 \u043f\u0435\u0440\u0435\u043a\u0440\u044b\u0432\u0430\u0435\u0442 \u0434\u0438\u0430\u0433\u043e\u043d\u0430\u043b\u044c \u0444\u0435\u0440\u0437\u044f h5\u2013f7 \u0438 \u043e\u0434\u043d\u043e\u0432\u0440\u0435\u043c\u0435\u043d\u043d\u043e \u043d\u0430\u043f\u0430\u0434\u0430\u0435\u0442 \u043d\u0430 \u0444\u0435\u0440\u0437\u044f. \u042d\u0442\u043e \u0443\u0447\u0435\u0431\u043d\u044b\u0439 \u043f\u0440\u0438\u043c\u0435\u0440, \u043d\u0435 \u0440\u0435\u0437\u0443\u043b\u044c\u0442\u0430\u0442 \u0418\u0418.", "fen": "r1bqkb1r/pppp1ppp/2n2n2/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR w KQkq - 4 4", "kind": "mistake", "move_number": 3, "san": "Nf6", "side": "black"}, {"comment": "\u0424xf7#: \u043a\u043e\u0440\u043e\u043b\u044e \u043d\u0435\u043a\u0443\u0434\u0430 \u0443\u0439\u0442\u0438, \u0430 \u0444\u0435\u0440\u0437\u044f \u0437\u0430\u0449\u0438\u0449\u0430\u0435\u0442 \u0441\u043b\u043e\u043d c4. \u0428\u0430\u0445 \u0437\u0430\u043a\u0440\u044b\u0442\u044c \u0438\u043b\u0438 \u0443\u0441\u0442\u0440\u0430\u043d\u0438\u0442\u044c \u043d\u0435\u043b\u044c\u0437\u044f.", "fen": "r1bqkb1r/pppp1Qpp/2n2n2/4p3/2B1P3/8/PPPP1PPP/RNB1K1NR b KQkq - 0 4", "kind": "mate", "move_number": 4, "san": "Qxf7#", "side": "white"}], "movetext": "1. e4 e5 2. Bc4 Nc6 3. Qh5 Nf6 4. Qxf7#", "ok": true, "pgn": "1. e4 e5 2. Bc4 Nc6 3. Qh5 Nf6 4. Qxf7# 1-0", "side": "black", "title": "\u041d\u0435 \u043f\u0440\u043e\u043f\u0443\u0441\u0442\u0438\u0442\u044c \u0443\u0433\u0440\u043e\u0437\u0443 \u043d\u0430 f7"}</script>
+    <script type="application/json" id="demo-data">{"alternative": {"comment": "\u041f\u0435\u0448\u043a\u0430 \u043f\u0435\u0440\u0435\u043a\u0440\u044b\u0432\u0430\u0435\u0442 \u0434\u0438\u0430\u0433\u043e\u043d\u0430\u043b\u044c h5\u2013f7 \u0438 \u043d\u0430\u043f\u0430\u0434\u0430\u0435\u0442 \u043d\u0430 \u0444\u0435\u0440\u0437\u044f.", "fen": "r1bqkbnr/pppp1p1p/2n3p1/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR w KQkq - 0 4", "label": "3\u2026 g6"}, "headers": {"black": "\u0427\u0451\u0440\u043d\u044b\u0435", "result": "1-0", "white": "\u0411\u0435\u043b\u044b\u0435"}, "hero_fen": "r1bqkbnr/pppp1ppp/2n5/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR b KQkq - 3 3", "hero_squares": [{"dark": false, "file": "a", "piece": "r", "rank": 8, "side": "black"}, {"dark": true, "file": "b", "piece": null, "rank": 8, "side": "black"}, {"dark": false, "file": "c", "piece": "b", "rank": 8, "side": "black"}, {"dark": true, "file": "d", "piece": "q", "rank": 8, "side": "black"}, {"dark": false, "file": "e", "piece": "k", "rank": 8, "side": "black"}, {"dark": true, "file": "f", "piece": "b", "rank": 8, "side": "black"}, {"dark": false, "file": "g", "piece": "n", "rank": 8, "side": "black"}, {"dark": true, "file": "h", "piece": "r", "rank": 8, "side": "black"}, {"dark": true, "file": "a", "piece": "p", "rank": 7, "side": "black"}, {"dark": false, "file": "b", "piece": "p", "rank": 7, "side": "black"}, {"dark": true, "file": "c", "piece": "p", "rank": 7, "side": "black"}, {"dark": false, "file": "d", "piece": "p", "rank": 7, "side": "black"}, {"dark": true, "file": "e", "piece": null, "rank": 7, "side": "black"}, {"dark": false, "file": "f", "piece": "p", "rank": 7, "side": "black"}, {"dark": true, "file": "g", "piece": "p", "rank": 7, "side": "black"}, {"dark": false, "file": "h", "piece": "p", "rank": 7, "side": "black"}, {"dark": false, "file": "a", "piece": null, "rank": 6, "side": "black"}, {"dark": true, "file": "b", "piece": null, "rank": 6, "side": "black"}, {"dark": false, "file": "c", "piece": "n", "rank": 6, "side": "black"}, {"dark": true, "file": "d", "piece": null, "rank": 6, "side": "black"}, {"dark": false, "file": "e", "piece": null, "rank": 6, "side": "black"}, {"dark": true, "file": "f", "piece": null, "rank": 6, "side": "black"}, {"dark": false, "file": "g", "piece": null, "rank": 6, "side": "black"}, {"dark": true, "file": "h", "piece": null, "rank": 6, "side": "black"}, {"dark": true, "file": "a", "piece": null, "rank": 5, "side": "black"}, {"dark": false, "file": "b", "piece": null, "rank": 5, "side": "black"}, {"dark": true, "file": "c", "piece": null, "rank": 5, "side": "black"}, {"dark": false, "file": "d", "piece": null, "rank": 5, "side": "black"}, {"dark": true, "file": "e", "piece": "p", "rank": 5, "side": "black"}, {"dark": false, "file": "f", "piece": null, "rank": 5, "side": "black"}, {"dark": true, "file": "g", "piece": null, "rank": 5, "side": "black"}, {"dark": false, "file": "h", "piece": "q", "rank": 5, "side": "white"}, {"dark": false, "file": "a", "piece": null, "rank": 4, "side": "black"}, {"dark": true, "file": "b", "piece": null, "rank": 4, "side": "black"}, {"dark": false, "file": "c", "piece": "b", "rank": 4, "side": "white"}, {"dark": true, "file": "d", "piece": null, "rank": 4, "side": "black"}, {"dark": false, "file": "e", "piece": "p", "rank": 4, "side": "white"}, {"dark": true, "file": "f", "piece": null, "rank": 4, "side": "black"}, {"dark": false, "file": "g", "piece": null, "rank": 4, "side": "black"}, {"dark": true, "file": "h", "piece": null, "rank": 4, "side": "black"}, {"dark": true, "file": "a", "piece": null, "rank": 3, "side": "black"}, {"dark": false, "file": "b", "piece": null, "rank": 3, "side": "black"}, {"dark": true, "file": "c", "piece": null, "rank": 3, "side": "black"}, {"dark": false, "file": "d", "piece": null, "rank": 3, "side": "black"}, {"dark": true, "file": "e", "piece": null, "rank": 3, "side": "black"}, {"dark": false, "file": "f", "piece": null, "rank": 3, "side": "black"}, {"dark": true, "file": "g", "piece": null, "rank": 3, "side": "black"}, {"dark": false, "file": "h", "piece": null, "rank": 3, "side": "black"}, {"dark": false, "file": "a", "piece": "p", "rank": 2, "side": "white"}, {"dark": true, "file": "b", "piece": "p", "rank": 2, "side": "white"}, {"dark": false, "file": "c", "piece": "p", "rank": 2, "side": "white"}, {"dark": true, "file": "d", "piece": "p", "rank": 2, "side": "white"}, {"dark": false, "file": "e", "piece": null, "rank": 2, "side": "black"}, {"dark": true, "file": "f", "piece": "p", "rank": 2, "side": "white"}, {"dark": false, "file": "g", "piece": "p", "rank": 2, "side": "white"}, {"dark": true, "file": "h", "piece": "p", "rank": 2, "side": "white"}, {"dark": true, "file": "a", "piece": "r", "rank": 1, "side": "white"}, {"dark": false, "file": "b", "piece": "n", "rank": 1, "side": "white"}, {"dark": true, "file": "c", "piece": "b", "rank": 1, "side": "white"}, {"dark": false, "file": "d", "piece": null, "rank": 1, "side": "black"}, {"dark": true, "file": "e", "piece": "k", "rank": 1, "side": "white"}, {"dark": false, "file": "f", "piece": null, "rank": 1, "side": "black"}, {"dark": true, "file": "g", "piece": "n", "rank": 1, "side": "white"}, {"dark": false, "file": "h", "piece": "r", "rank": 1, "side": "white"}], "initial_fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1", "move_count": 7, "moves": [{"comment": "", "fen": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1", "kind": "normal", "move_number": 1, "san": "e4", "side": "white"}, {"comment": "", "fen": "rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2", "kind": "normal", "move_number": 1, "san": "e5", "side": "black"}, {"comment": "", "fen": "rnbqkbnr/pppp1ppp/8/4p3/2B1P3/8/PPPP1PPP/RNBQK1NR b KQkq - 1 2", "kind": "normal", "move_number": 2, "san": "Bc4", "side": "white"}, {"comment": "", "fen": "r1bqkbnr/pppp1ppp/2n5/4p3/2B1P3/8/PPPP1PPP/RNBQK1NR w KQkq - 2 3", "kind": "normal", "move_number": 2, "san": "Nc6", "side": "black"}, {"comment": "", "fen": "r1bqkbnr/pppp1ppp/2n5/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR b KQkq - 3 3", "kind": "normal", "move_number": 3, "san": "Qh5", "side": "white"}, {"comment": "3\u2026\u041af6 \u043e\u0441\u0442\u0430\u0432\u043b\u044f\u0435\u0442 \u043f\u0435\u0448\u043a\u0443 f7 \u043f\u043e\u0434 \u0434\u0432\u043e\u0439\u043d\u044b\u043c \u043d\u0430\u043f\u0430\u0434\u0435\u043d\u0438\u0435\u043c \u0444\u0435\u0440\u0437\u044f \u0438 \u0441\u043b\u043e\u043d\u0430. \u0411\u0435\u043b\u044b\u0435 \u043c\u043e\u0433\u0443\u0442 \u0441\u044b\u0433\u0440\u0430\u0442\u044c \u0424xf7#. \u0425\u043e\u0434 3\u2026g6 \u043f\u0435\u0440\u0435\u043a\u0440\u044b\u0432\u0430\u0435\u0442 \u0434\u0438\u0430\u0433\u043e\u043d\u0430\u043b\u044c \u0444\u0435\u0440\u0437\u044f h5\u2013f7 \u0438 \u043e\u0434\u043d\u043e\u0432\u0440\u0435\u043c\u0435\u043d\u043d\u043e \u043d\u0430\u043f\u0430\u0434\u0430\u0435\u0442 \u043d\u0430 \u0444\u0435\u0440\u0437\u044f. \u042d\u0442\u043e \u0443\u0447\u0435\u0431\u043d\u044b\u0439 \u043f\u0440\u0438\u043c\u0435\u0440, \u043d\u0435 \u0440\u0435\u0437\u0443\u043b\u044c\u0442\u0430\u0442 \u0418\u0418.", "fen": "r1bqkb1r/pppp1ppp/2n2n2/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR w KQkq - 4 4", "kind": "mistake", "move_number": 3, "san": "Nf6", "side": "black"}, {"comment": "\u0424xf7#: \u043a\u043e\u0440\u043e\u043b\u044e \u043d\u0435\u043a\u0443\u0434\u0430 \u0443\u0439\u0442\u0438, \u0430 \u0444\u0435\u0440\u0437\u044f \u0437\u0430\u0449\u0438\u0449\u0430\u0435\u0442 \u0441\u043b\u043e\u043d c4. \u0428\u0430\u0445 \u0437\u0430\u043a\u0440\u044b\u0442\u044c \u0438\u043b\u0438 \u0443\u0441\u0442\u0440\u0430\u043d\u0438\u0442\u044c \u043d\u0435\u043b\u044c\u0437\u044f.", "fen": "r1bqkb1r/pppp1Qpp/2n2n2/4p3/2B1P3/8/PPPP1PPP/RNB1K1NR b KQkq - 0 4", "kind": "mate", "move_number": 4, "san": "Qxf7#", "side": "white"}], "movetext": "1. e4 e5 2. Bc4 Nc6 3. Qh5 Nf6 4. Qxf7#", "ok": true, "pgn": "1. e4 e5 2. Bc4 Nc6 3. Qh5 Nf6 4. Qxf7# 1-0", "side": "black", "title": "\u041d\u0435 \u043f\u0440\u043e\u043f\u0443\u0441\u0442\u0438\u0442\u044c \u0443\u0433\u0440\u043e\u0437\u0443 \u043d\u0430 f7"}</script>
   </body>
 </html>

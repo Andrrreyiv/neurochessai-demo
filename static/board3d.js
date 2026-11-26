@@ -2,12 +2,56 @@ import * as THREE from './vendor/three/three.module.min.js';
 
 // Local Three.js r181.2. FEN remains the only source of position truth.
 const root = document.querySelector('[data-hero-board]');
-if(root){try{init(root);}catch(_){
+function start(){
+  if(document.hidden)return;
+  document.removeEventListener('visibilitychange',start);
+  if(root){try{init(root);}catch(_){
   const mount=root.closest('.studio-board-mount');
   mount?.classList.remove('board-3d-ready');
   mount?.querySelectorAll('.board-3d-canvas').forEach(canvas=>canvas.remove());
   root.dataset.rendererStatus='fallback-init';
-}}
+  }}
+}
+if(document.hidden)document.addEventListener('visibilitychange',start);else start();
+// Bake only local transforms. Material identity and both shadow flags stay distinct.
+// Retaining indices avoids expanding the carved surfaces into duplicate vertices.
+function batchMeshes(group) {
+  group.updateMatrixWorld(true);
+  const inverse=group.matrixWorld.clone().invert(),batches=new Map();
+  group.traverse(object=>{
+    if(!object.isMesh)return;
+    const key=`${object.material.uuid}:${object.castShadow}:${object.receiveShadow}`;
+    if(!batches.has(key))batches.set(key,{material:object.material,castShadow:object.castShadow,receiveShadow:object.receiveShadow,parts:[]});
+    const geometry=object.geometry.clone();
+    geometry.applyMatrix4(new THREE.Matrix4().multiplyMatrices(inverse,object.matrixWorld));
+    batches.get(key).parts.push(geometry);
+  });
+  group.clear();
+  for(const batch of batches.values()){
+    const vertexCount=batch.parts.reduce((count,part)=>count+part.attributes.position.count,0);
+    const indexCount=batch.parts.reduce((count,part)=>count+(part.index?.count??part.attributes.position.count),0);
+    const geometry=new THREE.BufferGeometry();
+    for(const [name,size] of [['position',3],['normal',3],['uv',2]]){
+      const values=new Float32Array(vertexCount*size);let offset=0;
+      for(const part of batch.parts){const attribute=part.getAttribute(name);values.set(attribute.array,offset);offset+=attribute.array.length;}
+      geometry.setAttribute(name,new THREE.BufferAttribute(values,size));
+    }
+    const indices=vertexCount>65535?new Uint32Array(indexCount):new Uint16Array(indexCount);
+    let vertexOffset=0,indexOffset=0;
+    for(const part of batch.parts){
+      const count=part.index?.count??part.attributes.position.count;
+      for(let i=0;i<count;i++)indices[indexOffset++]=vertexOffset+(part.index?part.index.getX(i):i);
+      vertexOffset+=part.attributes.position.count;
+      part.dispose();
+    }
+    geometry.setIndex(new THREE.BufferAttribute(indices,1));
+    geometry.computeBoundingBox();geometry.computeBoundingSphere();
+    const merged=new THREE.Mesh(geometry,batch.material);
+    merged.castShadow=batch.castShadow;merged.receiveShadow=batch.receiveShadow;
+    group.add(merged);
+  }
+  return group;
+}
 function init(board) {
   const mount = board.closest('.studio-board-mount');
   if (!mount) return;
@@ -18,8 +62,9 @@ function init(board) {
   const canvas=renderer.domElement;
   canvas.className='board-3d-canvas'; canvas.setAttribute('aria-hidden','true');
   mount.append(canvas);
-  let gpuFailed=false,verifiedPixels=false;
-  const showFallback=reason=>{gpuFailed=true;mount.classList.remove('board-3d-ready');canvas.hidden=true;board.dataset.rendererStatus=reason;};
+  let gpuFailed=false,verifiedPixels=false,compiled=false,firstFence=null,fenceRaf=0;
+  function clearFence(){cancelAnimationFrame(fenceRaf);fenceRaf=0;if(firstFence){renderer.getContext().deleteSync(firstFence);firstFence=null;}}
+  const showFallback=reason=>{gpuFailed=true;clearFence();mount.classList.remove('board-3d-ready');canvas.hidden=true;board.dataset.rendererStatus=reason;};
   // Install before PMREM/shader work: failures during initialization must keep DOM visible.
   canvas.addEventListener('webglcontextlost',()=>showFallback('fallback-context'));
   renderer.debug.onShaderError=()=>showFallback('fallback-shader');
@@ -65,12 +110,14 @@ function init(board) {
   const frame=mesh(frameGeometry,walnut,base,0,-.035,0);frame.rotation.x=Math.PI/2;
   for(const z of [-4.25,4.25])mesh(new THREE.BoxGeometry(8.52,.01,.018),brass,base,0,.035,z);
   for(const x of [-4.25,4.25])mesh(new THREE.BoxGeometry(.018,.01,8.52),brass,base,x,.035,0);
+  const tiles=new THREE.Group();base.add(tiles);
   for(let rank=0;rank<8;rank++)for(let file=0;file<8;file++){
     const tile=new THREE.BoxGeometry(.998,.045,.998),uv=tile.attributes.uv;
     // Each square samples a different region of the veneer, avoiding cloned stripes.
     for(let i=0;i<uv.count;i++)uv.setXY(i,(file+uv.getX(i))/8,(rank+uv.getY(i))/8);
-    mesh(tile,(rank+file)%2?walnut:maple,base,file-3.5,.055,rank-3.5);
+    mesh(tile,(rank+file)%2?walnut:maple,tiles,file-3.5,.055,rank-3.5);
   }
+  batchMeshes(tiles);
   const shadow=mesh(new THREE.PlaneGeometry(40,40),new THREE.ShadowMaterial({opacity:.34}),scene,0,-.49,0);shadow.rotation.x=-Math.PI/2;shadow.castShadow=false;
   // Coordinates are a physical edge inlay, white faces the viewer.
   function label(text,x,z){const c=document.createElement('canvas');c.width=c.height=64;const ctx=c.getContext('2d');ctx.fillStyle='#e6cf9f';ctx.font='28px Georgia';ctx.textAlign='center';ctx.fillText(text,32,43);const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;const m=new THREE.MeshBasicMaterial({map:t,transparent:true,depthWrite:false});const o=mesh(new THREE.PlaneGeometry(.23,.23),m,base,x,.045,z);o.rotation.x=-Math.PI/2;o.castShadow=false;}
@@ -120,7 +167,7 @@ function init(board) {
       }
     }
 
-    return g;
+    return batchMeshes(g);
   }
   const models=Object.fromEntries([..."prnbqkPRNBQK"].map(symbol=>[symbol,buildPiece(symbol)]));
   const piece=symbol=>models[symbol].clone(true);
@@ -131,8 +178,8 @@ function init(board) {
   function stop(){cancelAnimationFrame(raf);if(moving.length)renderer.shadowMap.needsUpdate=true;for(const a of moving)a.o.position.copy(a.end);moving=[];animation=null;render();}
   const reduced=matchMedia('(prefers-reduced-motion: reduce)');
   const finePointer=matchMedia('(pointer: fine)');
-  let decorativeMotion=true,sceneProgress=0,pointerX=0,pointerY=0,cameraRaf=0,introPlayed=false;
-  const canDecorate=()=>decorativeMotion&&!reduced.matches&&!document.hidden&&visible&&!failed;
+  let decorativeMotion=document.documentElement.dataset.decorativeMotion!=='off',sceneProgress=0,pointerX=0,pointerY=0,cameraRaf=0,introPlayed=false;
+  const canDecorate=()=>verifiedPixels&&decorativeMotion&&!reduced.matches&&!document.hidden&&visible&&!failed;
   const cameraTarget=()=>!decorativeMotion||reduced.matches?new THREE.Vector3(.55,14,9.6):new THREE.Vector3(.55+sceneProgress*.45+pointerX*.4,14-sceneProgress*.7+pointerY*.3,9.6+sceneProgress*.5+pointerY*.4);
   function settleCamera(){cancelAnimationFrame(cameraRaf);cameraRaf=0;camera.position.copy(cameraTarget());camera.zoom=1;camera.lookAt(0,.12,0);camera.updateProjectionMatrix();render();}
   function tweenCamera(intro=false){
@@ -142,17 +189,37 @@ function init(board) {
     const zoomFrom=intro?.94:camera.zoom,start=performance.now(),duration=intro?1500:480;
     const step=()=>{if(!canDecorate()){settleCamera();return;}const t=Math.min(1,(performance.now()-start)/duration),ease=1-Math.pow(1-t,3);camera.position.lerpVectors(from,to,ease);camera.zoom=zoomFrom+(1-zoomFrom)*ease;camera.lookAt(0,.12,0);camera.updateProjectionMatrix();render();if(t<1)cameraRaf=requestAnimationFrame(step);else cameraRaf=0;};cameraRaf=requestAnimationFrame(step);
   }
-  function beginReveal(){if(!introPlayed&&lastFen&&visible){introPlayed=true;if(canDecorate())tweenCamera(true);}}
+  function beginReveal(){if(verifiedPixels&&!introPlayed&&lastFen&&visible){introPlayed=true;if(canDecorate())tweenCamera(true);}}
   mount.addEventListener('pointermove',e=>{if(!finePointer.matches||!canDecorate())return;const rect=mount.getBoundingClientRect();pointerX=Math.max(-1,Math.min(1,((e.clientX-rect.left)/rect.width-.5)*2));pointerY=Math.max(-1,Math.min(1,((e.clientY-rect.top)/rect.height-.5)*2));tweenCamera();},{passive:true});
   mount.addEventListener('pointerleave',()=>{pointerX=pointerY=0;if(canDecorate())tweenCamera();});
   document.addEventListener('neurochess:scene',e=>{const progress=Number(e.detail?.progress);if(!Number.isFinite(progress))return;const next=Math.max(0,Math.min(1,progress));if(Math.abs(next-sceneProgress)<.0002)return;sceneProgress=next;if(canDecorate())tweenCamera();});
   document.addEventListener('neurochess:motion',e=>{decorativeMotion=e.detail?.enabled!==false;if(!decorativeMotion){pointerX=pointerY=0;settleCamera();}else if(canDecorate())tweenCamera();});
 
   // All event and animation producers converge here. At most one color pass per frame.
+  function verifyFirstFrame(gl,signature,width,height){
+    try{
+    if(gpuFailed||gl.isContextLost()){showFallback('fallback-context');return;}
+    if(document.hidden||!visible){clearFence();return;}
+    const status=gl.clientWaitSync(firstFence,0,0);
+    if(status===gl.TIMEOUT_EXPIRED){fenceRaf=requestAnimationFrame(()=>verifyFirstFrame(gl,signature,width,height));return;}
+    clearFence();
+    if(status===gl.WAIT_FAILED){showFallback('fallback-sync');return;}
+    // A click/resize while the GPU was working must not reveal an outdated frame.
+    if(signature!==lastSignature||width!==canvas.width||height!==canvas.height){render();return;}
+    const pixel=new Uint8Array(4);
+    gl.readPixels(Math.floor(width/2),Math.floor(height/2),1,1,gl.RGBA,gl.UNSIGNED_BYTE,pixel);
+    if(pixel[3]===0){showFallback('fallback-empty');return;}
+    canvas.dataset.firstDrawCalls=canvas.dataset.drawCalls;
+    canvas.dataset.firstTriangles=canvas.dataset.triangles;
+    verifiedPixels=true;
+    mount.classList.add('board-3d-ready');board.dataset.rendererStatus='ready';
+    beginReveal();
+    }catch(_){showFallback('fallback-readback');}
+  }
   function render(){
     if(gpuFailed){failed=true;cancelAnimationFrame(raf);cancelAnimationFrame(cameraRaf);cancelAnimationFrame(paintRaf);paintRaf=0;return;}
     if(failed||!visible||document.hidden||!lastFen){cancelAnimationFrame(paintRaf);paintRaf=0;return;}
-    if(paintRaf)return;
+    if(!compiled||paintRaf||firstFence)return;
     paintRaf=requestAnimationFrame(()=>{
       paintRaf=0;
       if(failed||!visible||document.hidden||!lastFen)return;
@@ -160,17 +227,21 @@ function init(board) {
         const gl=renderer.getContext();
         if(gl.isContextLost()){showFallback('fallback-context');return;}
         renderer.render(scene,camera);
+        canvas.dataset.drawCalls=String(renderer.info.render.calls);
+        canvas.dataset.triangles=String(renderer.info.render.triangles);
         if(gpuFailed||gl.isContextLost()){showFallback('fallback-context');return;}
         if(!verifiedPixels){
-          // One readback only, before hiding the accessible board. The board center is opaque.
-          const pixel=new Uint8Array(4);
-          gl.readPixels(Math.floor(canvas.width/2),Math.floor(canvas.height/2),1,1,gl.RGBA,gl.UNSIGNED_BYTE,pixel);
-          if(pixel[3]===0){showFallback('fallback-empty');return;}
-          verifiedPixels=true;
+          // Poll GPU completion without synchronously blocking the UI on readPixels.
+          firstFence=gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE,0);
+          if(!firstFence){showFallback('fallback-sync');return;}
+          gl.flush();
+          const signature=lastSignature,width=canvas.width,height=canvas.height;
+          fenceRaf=requestAnimationFrame(()=>verifyFirstFrame(gl,signature,width,height));
+          return;
         }
         mount.classList.add('board-3d-ready');board.dataset.rendererStatus='ready';
       }
-      catch(_){failed=true;cancelAnimationFrame(raf);cancelAnimationFrame(cameraRaf);mount.classList.remove('board-3d-ready');canvas.hidden=true;}
+      catch(_){failed=true;cancelAnimationFrame(raf);cancelAnimationFrame(cameraRaf);showFallback('fallback-render');}
     });
   }
 
@@ -187,7 +258,7 @@ function init(board) {
     if(Array.isArray(last))last.filter(s=>/^[a-h][1-8]$/.test(s)).forEach(s=>{const p=square(s);const o=mesh(new THREE.PlaneGeometry(.98,.98),new THREE.MeshBasicMaterial({color:0xc8a44f,transparent:true,opacity:.25,depthWrite:false}),marks,p.x,.082,p.z);o.rotation.x=-Math.PI/2;o.castShadow=false;});
     if(state==='played')arrow('h5','f7',0xe49a6b);else if(state==='mate')arrow('c4','f7',0xe49a6b);else if(state==='better')arrow('g6','h5',0x7fb692);
     renderer.shadowMap.needsUpdate=true;first=false;lastFen=fen;canvas.dataset.fen=fen;canvas.dataset.pieces=String(pieces.children.length);canvas.dataset.state=state;canvas.dataset.arrow=state==='played'?'h5:f7':state==='mate'?'c4:f7':state==='better'?'g6:h5':'';moving=entering;
-    if(entering.length&&detail.animate!==false&&!reduced.matches&&visible&&!document.hidden){const start=performance.now();animation=()=>{const t=Math.min(1,(performance.now()-start)/420),e=1-Math.pow(1-t,3);for(const a of entering){a.o.position.lerpVectors(a.start,a.end,e);a.o.position.y+=Math.sin(Math.PI*t)*.23;}renderer.shadowMap.needsUpdate=true;render();if(t<1&&visible)raf=requestAnimationFrame(animation);else {animation=null;moving=[];}};animation();}else {moving=[];render();}
+    if(verifiedPixels&&entering.length&&detail.animate!==false&&!reduced.matches&&visible&&!document.hidden){const start=performance.now();animation=()=>{const t=Math.min(1,(performance.now()-start)/420),e=1-Math.pow(1-t,3);for(const a of entering){a.o.position.lerpVectors(a.start,a.end,e);a.o.position.y+=Math.sin(Math.PI*t)*.23;}renderer.shadowMap.needsUpdate=true;render();if(t<1&&visible)raf=requestAnimationFrame(animation);else {animation=null;moving=[];}};animation();}else {moving=[];render();}
   }
   function resize(){const width=mount.clientWidth,height=mount.clientHeight;if(!width||!height||failed)return;const ratio=width/height,extent=5.15;camera.left=-extent;camera.right=extent;camera.top=extent/ratio;camera.bottom=-camera.top;camera.updateProjectionMatrix();renderer.setSize(width,height,false);render();}
   const resizeObserver=new ResizeObserver(resize);resizeObserver.observe(mount);
@@ -201,4 +272,9 @@ function init(board) {
   // Do not automatically restore stale PMREM render targets or loop GPU retries.
   canvas.addEventListener('webglcontextlost',()=>{failed=true;cancelAnimationFrame(raf);cancelAnimationFrame(cameraRaf);cancelAnimationFrame(paintRaf);paintRaf=0;mount.classList.remove('board-3d-ready');canvas.hidden=true;});
   resize();update();
+  // Lights, environment and pieces are configured before parallel shader compilation.
+  renderer.compileAsync(scene,camera).then(()=>{
+    if(gpuFailed||failed)return;
+    compiled=true;render();
+  }).catch(()=>showFallback('fallback-shader'));
 }

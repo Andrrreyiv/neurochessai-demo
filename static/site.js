@@ -242,6 +242,12 @@
 			paintBoard(heroBoard, state.fen, false, state.highlights);
 			heroBoard.dataset.fen = state.fen;
 			heroBoard.dataset.state = next;
+			const mount = heroBoard.closest('.studio-board-mount');
+			if (mount) {
+				mount.dataset.posterState = next;
+				const poster = mount.querySelector(`[data-board-poster="${next}"]`);
+				if (poster?.complete) mount.classList.toggle('has-board-poster', !!poster.naturalWidth);
+			}
 			heroBoard.dataset.lastMove = JSON.stringify(state.highlights);
 			heroBoard.dispatchEvent(new CustomEvent("neurochess:position", {
 				detail: { fen: state.fen, lastMove: state.highlights, state: next,

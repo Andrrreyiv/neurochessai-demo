@@ -76,7 +76,7 @@ function init(board) {
   renderer.shadowMap.autoUpdate=false;renderer.shadowMap.needsUpdate=true;
   const scene=new THREE.Scene();
   const camera=new THREE.OrthographicCamera(-5.45,5.45,5.45,-5.45,.1,80);
-  camera.position.set(.55,14,9.6); camera.lookAt(0,0,0);
+  camera.position.set(.55,14,9.6); camera.lookAt(0,.12,0);
   scene.add(new THREE.HemisphereLight(0xffebce,0x273e34,.72));
   const key=new THREE.DirectionalLight(0xffd9a2,2.7);
   key.position.set(-5,11,5); key.castShadow=true;
@@ -180,16 +180,17 @@ function init(board) {
   const finePointer=matchMedia('(pointer: fine)');
   let decorativeMotion=document.documentElement.dataset.decorativeMotion!=='off',sceneProgress=0,pointerX=0,pointerY=0,cameraRaf=0,introPlayed=false;
   const canDecorate=()=>verifiedPixels&&decorativeMotion&&!reduced.matches&&!document.hidden&&visible&&!failed;
-  const cameraTarget=()=>!decorativeMotion||reduced.matches?new THREE.Vector3(.55,14,9.6):new THREE.Vector3(.55+sceneProgress*.45+pointerX*.4,14-sceneProgress*.7+pointerY*.3,9.6+sceneProgress*.5+pointerY*.4);
+  const cameraTarget=()=>!verifiedPixels||!decorativeMotion||reduced.matches?new THREE.Vector3(.55,14,9.6):new THREE.Vector3(.55+sceneProgress*.45+pointerX*.4,14-sceneProgress*.7+pointerY*.3,9.6+sceneProgress*.5+pointerY*.4);
   function settleCamera(){cancelAnimationFrame(cameraRaf);cameraRaf=0;camera.position.copy(cameraTarget());camera.zoom=1;camera.lookAt(0,.12,0);camera.updateProjectionMatrix();render();}
-  function tweenCamera(intro=false){
+  function tweenCamera(){
     if(!canDecorate()||!lastFen){settleCamera();return;}
     cancelAnimationFrame(cameraRaf);
-    const from=intro?new THREE.Vector3(2.2,8.6,14):camera.position.clone(),to=cameraTarget();
-    const zoomFrom=intro?.94:camera.zoom,start=performance.now(),duration=intro?1500:480;
+    const from=camera.position.clone(),to=cameraTarget();
+    const zoomFrom=camera.zoom,start=performance.now(),duration=480;
     const step=()=>{if(!canDecorate()){settleCamera();return;}const t=Math.min(1,(performance.now()-start)/duration),ease=1-Math.pow(1-t,3);camera.position.lerpVectors(from,to,ease);camera.zoom=zoomFrom+(1-zoomFrom)*ease;camera.lookAt(0,.12,0);camera.updateProjectionMatrix();render();if(t<1)cameraRaf=requestAnimationFrame(step);else cameraRaf=0;};cameraRaf=requestAnimationFrame(step);
   }
-  function beginReveal(){if(verifiedPixels&&!introPlayed&&lastFen&&visible){introPlayed=true;if(canDecorate())tweenCamera(true);}}
+  // The verified first frame matches the poster; only subsequent user motion moves it.
+  function beginReveal(){if(verifiedPixels&&!introPlayed&&lastFen&&visible)introPlayed=true;}
   mount.addEventListener('pointermove',e=>{if(!finePointer.matches||!canDecorate())return;const rect=mount.getBoundingClientRect();pointerX=Math.max(-1,Math.min(1,((e.clientX-rect.left)/rect.width-.5)*2));pointerY=Math.max(-1,Math.min(1,((e.clientY-rect.top)/rect.height-.5)*2));tweenCamera();},{passive:true});
   mount.addEventListener('pointerleave',()=>{pointerX=pointerY=0;if(canDecorate())tweenCamera();});
   document.addEventListener('neurochess:scene',e=>{const progress=Number(e.detail?.progress);if(!Number.isFinite(progress))return;const next=Math.max(0,Math.min(1,progress));if(Math.abs(next-sceneProgress)<.0002)return;sceneProgress=next;if(canDecorate())tweenCamera();});

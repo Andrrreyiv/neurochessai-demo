@@ -14,9 +14,7 @@
     <link rel="stylesheet" href="/neurochessai-demo/static/atelier.css">
     <link rel="stylesheet" href="/neurochessai-demo/static/atelier-motion.css">
     <link rel="stylesheet" href="/neurochessai-demo/static/board3d.css">
-    <link rel="modulepreload" href="/neurochessai-demo/static/board3d.js" fetchpriority="low">
-    <link rel="modulepreload" href="/neurochessai-demo/static/vendor/three/three.module.min.js" fetchpriority="low">
-    <link rel="modulepreload" href="/neurochessai-demo/static/vendor/three/three.core.min.js" fetchpriority="low">
+    <link rel="modulepreload" href="/neurochessai-demo/static/board3d.bundle.js" fetchpriority="low">
     <script src="/neurochessai-demo/static/motion.js" defer></script>
     <script src="/neurochessai-demo/static/site.js" defer>
     </script>
@@ -62,7 +60,8 @@
     <div class="studio-board-column">
       <svg class="hero-orbit" viewBox="0 0 800 700" aria-hidden="true"><path d="M70 650C-60 200 140-110 540 60S940 660 400 680"/><circle cx="540" cy="60" r="4"/></svg>
       <div class="board-caption"><span>Учебный пример · игра чёрных</span><span data-hero-label>3. Qh5 · ход чёрных</span></div>
-      <div class="studio-board-mount">
+      <div class="studio-board-mount has-board-poster" data-poster-state="base">
+        <img class="board-poster" data-board-poster="base" src="/neurochessai-demo/static/board-posters/base.webp" width="920" height="800" alt="" aria-hidden="true" loading="eager" fetchpriority="high"><img class="board-poster" data-board-poster="played" src="/neurochessai-demo/static/board-posters/played.webp" width="920" height="800" alt="" aria-hidden="true" loading="lazy" fetchpriority="low"><img class="board-poster" data-board-poster="mate" src="/neurochessai-demo/static/board-posters/mate.webp" width="920" height="800" alt="" aria-hidden="true" loading="lazy" fetchpriority="low"><img class="board-poster" data-board-poster="better" src="/neurochessai-demo/static/board-posters/better.webp" width="920" height="800" alt="" aria-hidden="true" loading="lazy" fetchpriority="low">
         <div class="board-frame">
           <div class="chess-board" data-hero-board data-fen="r1bqkbnr/pppp1ppp/2n5/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR b KQkq - 3 3" data-state="base" role="img" aria-label="Учебная шахматная позиция перед ходом чёрных 3… Nf6">
             <span class="square" aria-hidden="true"><svg viewBox="0 0 64 64" class="piece black"><use href="#piece-r"/></svg><span class="coordinate rank">8</span></span>

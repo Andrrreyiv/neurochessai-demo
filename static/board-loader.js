@@ -4,7 +4,17 @@
   const board = document.querySelector("[data-hero-board]");
   const source = document.currentScript?.src;
   if (!board || !source) return;
-  const moduleUrl = new URL("board3d.js", source).href;
+  const mount = board.closest('.studio-board-mount');
+  const refreshPoster = () => {
+    const poster = mount?.querySelector(`[data-board-poster="${mount.dataset.posterState || 'base'}"]`);
+    if (poster?.complete) mount.classList.toggle('has-board-poster', !!poster.naturalWidth);
+  };
+  mount?.querySelectorAll('[data-board-poster]').forEach(poster => {
+    poster.addEventListener('load', refreshPoster);
+    poster.addEventListener('error', refreshPoster);
+  });
+  refreshPoster();
+  const moduleUrl = new URL("board3d.bundle.js", source).href;
   let requested = false;
   let observer;
   function enhance() {

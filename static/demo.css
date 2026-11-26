@@ -1,0 +1,12 @@
+.demo-notice {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px 14px;
+  padding-block: 12px;
+  border-block: 1px solid #53624b;
+  color: #d5dfcd;
+  font-size: 14px;
+  line-height: 1.6;
+}
+.demo-notice strong { color: #f0ebdc; font-weight: 600; }

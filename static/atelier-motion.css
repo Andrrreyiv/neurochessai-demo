@@ -1,0 +1,137 @@
+/* Optional motion layer. Nothing is hidden until JS has installed its cleanup. */
+.atelier-word-mask {
+  overflow: clip;
+  padding: .13em .13em .2em;
+  margin: -.13em -.13em -.2em;
+  vertical-align: top;
+}
+
+.atelier-word,
+.atelier-manifesto-word {
+  display: inline-block;
+}
+
+.atelier-motion-on .studio-hero {
+  isolation: isolate;
+}
+
+.atelier-spotlight {
+  position: absolute;
+  top: -210px;
+  left: -210px;
+  width: 420px;
+  height: 420px;
+  border-radius: 50%;
+  pointer-events: none;
+  background: radial-gradient(circle, rgb(218 170 99 / 11%), rgb(218 170 99 / 4%) 38%, transparent 72%);
+  opacity: 0;
+  z-index: -1;
+  contain: strict;
+}
+
+.atelier-step,
+.atelier-price {
+  position: relative;
+}
+
+.atelier-step-rule,
+.atelier-price-rule {
+  position: absolute;
+  inset: auto 0 0;
+  height: 1px;
+  background: currentColor;
+  opacity: .35;
+  pointer-events: none;
+  transform-origin: left center;
+}
+
+.atelier-price-rule {
+  opacity: .55;
+}
+
+.critical-move { position: relative; display: inline-block; }
+.paper-critical>span:last-child::after { content: none; }
+html:not(.atelier-motion-on) .critical-move::after {
+  content: ""; position: absolute; inset: -8px -12px;
+  border: 1px solid #a3482b; border-radius: 50%; transform: rotate(-8deg);
+  pointer-events: none;
+}
+.atelier-paper-circle {
+  position: absolute;
+  width: calc(100% + 30px);
+  height: calc(100% + 24px);
+  left: -15px;
+  top: -12px;
+  fill: none;
+  stroke: #a3482b;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  opacity: .8;
+  pointer-events: none;
+}
+
+.atelier-motion-on .move-ribbon {
+  overflow: hidden;
+}
+
+.atelier-motion-on .move-ribbon-track {
+  backface-visibility: hidden;
+}
+
+[data-motion-toggle][hidden] {
+  display: none !important;
+}
+
+[data-motion-toggle] .motion-bars i {
+  transform-origin: center bottom;
+  transition: transform 180ms var(--ease-out, cubic-bezier(.23, 1, .32, 1));
+}
+
+[data-motion-toggle][aria-pressed="false"] .motion-bars i {
+  transform: scaleY(.28);
+}
+
+[data-motion-toggle]:focus-visible .motion-bars i {
+  transition: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .atelier-motion-on .atelier-button .arrow-icon {
+    transition: transform 180ms var(--ease-out, cubic-bezier(.23, 1, .32, 1));
+  }
+
+  .atelier-motion-on .atelier-button:hover .arrow-icon {
+    transform: translateX(4px);
+  }
+
+  .atelier-motion-on .atelier-button:focus-visible .arrow-icon {
+    transition: none;
+    transform: none;
+  }
+
+  .atelier-motion-on .price-row .price-title,
+  .atelier-motion-on .faq-list summary {
+    transition: color 180ms ease;
+  }
+
+  .atelier-motion-on .price-row:hover .price-title {
+    color: var(--blue, #183b80);
+  }
+
+  .atelier-motion-on .faq-list summary:hover {
+    color: var(--accent, #d9b27c);
+  }
+}
+
+@media (max-width: 899px), (pointer: coarse) {
+  .atelier-spotlight {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-motion-toggle] .motion-bars i,
+  .atelier-motion-on .atelier-button .arrow-icon {
+    transition: none;
+  }
+}

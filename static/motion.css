@@ -1,0 +1,87 @@
+/* Load after site.css. Motion is presentation only: no hidden resting state. */
+:root {
+	--ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+	--ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+}
+
+.button,
+.file-button,
+[data-motion-press] {
+	transition: transform 160ms var(--ease-out);
+}
+
+/* Override any ungated hover movement from the base stylesheet. */
+.button:hover,
+.button:active,
+.file-button:hover,
+[data-motion-press]:hover {
+	transform: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	/* The first viewport enters with CSS, even when JavaScript is unavailable. */
+	[data-reveal="hero"] {
+		animation: neuro-enter 600ms var(--ease-out) both;
+	}
+
+	[data-reveal="hero"][data-reveal-delay="1"] {
+		animation-delay: 60ms;
+	}
+
+	[data-reveal="hero"][data-reveal-delay="2"] {
+		animation-delay: 120ms;
+	}
+
+	[data-reveal="hero"][data-reveal-delay="3"] {
+		animation-delay: 180ms;
+	}
+
+	@media (hover: hover) and (pointer: fine) {
+		.button:not(:disabled):not([aria-disabled="true"]):hover,
+		.file-button:hover,
+		[data-motion-press]:not(:disabled):not([aria-disabled="true"]):hover {
+			transform: translateY(-2px);
+		}
+
+		.button:not(:disabled):not([aria-disabled="true"]):active,
+		.file-button:active,
+		[data-motion-press]:not(:disabled):not([aria-disabled="true"]):active {
+			transform: translateY(0) scale(0.98);
+		}
+
+		.text-link svg {
+			transition: transform 160ms var(--ease-out);
+		}
+
+		.text-link:hover svg {
+			transform: translateX(3px);
+		}
+	}
+}
+
+@keyframes neuro-enter {
+	from {
+		opacity: 0;
+		transform: translateY(18px);
+	}
+	to {
+		opacity: 1;
+		transform: translateY(0);
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	html {
+		scroll-behavior: auto;
+	}
+
+	[data-reveal],
+	.button,
+	.file-button,
+	[data-motion-press],
+	.text-link svg {
+		animation: none;
+		transition: none;
+		transform: none;
+	}
+}

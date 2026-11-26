@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#101510">
+    <meta name="robots" content="noindex, nofollow">
+    <link rel="stylesheet" href="/neurochessai-demo/static/demo.css">
+    <meta name="description" content="NeuroChessAI: понятный разбор шахматных партий. Посмотрите ключевые моменты на доске и узнайте, как играть сильнее.">
+    <title>Учебный разбор · NeuroChessAI</title>
+    <link rel="stylesheet" href="/neurochessai-demo/static/site.css">
+    <link rel="stylesheet" href="/neurochessai-demo/static/brand.css">
+    <link rel="stylesheet" href="/neurochessai-demo/static/motion.css">
+    <link rel="stylesheet" href="/neurochessai-demo/static/atelier.css">
+    <link rel="stylesheet" href="/neurochessai-demo/static/atelier-motion.css">
+    
+    <script src="/neurochessai-demo/static/motion.js" defer></script>
+    <script src="/neurochessai-demo/static/site.js" defer>
+    </script>
+    
+  </head>
+  <body class="page-example">
+    <a class="skip-link" href="#main">Перейти к содержимому</a>
+    <header class="site-header wrap">
+      <a class="wordmark" href="/neurochessai-demo/" aria-label="NeuroChessAI, главная">NeuroChess<span>AI</span>
+      </a>
+      <nav class="main-nav" aria-label="Основная навигация">
+        
+        <a href="/neurochessai-demo/example/" aria-current="page">Пример разбора</a>
+        <a href="/neurochessai-demo/#pricing">Тарифы</a>
+        <a class="nav-action" href="/neurochessai-demo/analyze/" >Добавить партию <svg class="arrow-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg>
+        </a>
+      </nav>
+    </header>
+    <nav class="mobile-nav wrap" aria-label="Быстрые ссылки">
+      <a href="/neurochessai-demo/example/">Пример разбора</a>
+      <a href="/neurochessai-demo/#pricing">Тарифы</a>
+    </nav>
+    <aside class="demo-notice wrap" aria-label="Ограничения демо">
+      <strong>Демо сайта</strong><span>Доступен учебный разбор. Проверка своих партий, ИИ и оплата отключены.</span>
+    </aside>
+    <main id="main">
+<div class="workspace wrap report-workspace">
+  <div class="page-heading">
+    <div>
+      <a class="back-link" href="/neurochessai-demo/">← На главную</a>
+      <h1>Увидеть угрозу вовремя</h1>
+      <p>Учебный пример · Разбираем игру чёрных</p>
+    </div>
+    <a class="button secondary" href="/neurochessai-demo/analyze/">Добавить свою партию <span aria-hidden="true">↗</span>
+    </a>
+  </div>
+  <div class="report-grid" data-report>
+    <section class="report-board-column" aria-label="Доска учебной партии">
+      <div class="player-line">
+        <span>
+          <i class="piece-dot white-dot" aria-hidden="true">
+          </i>Белые</span>
+        <span>Учебная партия</span>
+      </div>
+      <div class="board-frame">
+        <div class="chess-board" data-report-board role="img" aria-label="Позиция после 3… Nf6">
+        </div>
+      </div>
+      <div class="player-line">
+        <span>
+          <i class="piece-dot black-dot" aria-hidden="true">
+          </i>Чёрные <small>Ваша сторона</small>
+        </span>
+        <button type="button" class="subtle-button" data-flip-board>Перевернуть доску <span aria-hidden="true">↻</span>
+        </button>
+      </div>
+      <div class="board-controls">
+        <button type="button" data-report-first aria-label="Начальная позиция">⇤</button>
+        <button type="button" data-report-prev aria-label="Предыдущий ход">←</button>
+        <span data-report-position>3… Nf6</span>
+        <button type="button" data-report-next aria-label="Следующий ход">→</button>
+        <button type="button" data-report-last aria-label="Последний ход">⇥</button>
+      </div>
+      <p class="field-help board-help">Выберите ход в записи или используйте стрелки под доской.</p>
+      <button class="button secondary board-alternative" type="button" data-report-alternative aria-pressed="false">Показать защиту 3… g6</button>
+      <p class="field-help" data-alternative-note hidden>Пешка g6 перекрывает диагональ h5–f7 и нападает на ферзя. Это защита от показанной угрозы, а не оценка всех возможных продолжений.</p>
+    </section>
+    <section class="report-details" aria-label="Объяснение позиции">
+      <div class="report-detail-header">
+        <span class="sample-label">Учебный разбор</span>
+        <span class="quiet-note">Подготовленный пример</span>
+      </div>
+      <div class="report-comment" aria-live="polite">
+        <span class="move-label" data-report-kind>Ключевой момент · 3… Nf6?</span>
+        <h2 data-report-title>Развитие фигуры<br>не отменяет угрозу.</h2>
+        <p data-report-comment>Конь нападает на ферзя, но белые успевают поставить мат ходом Qxf7#. Ферзя на f7 поддерживает слон c4.</p>
+      </div>
+      <div class="alternative-box">
+        <span class="success-label">Что стоило проверить</span>
+        <h3>Куда смотрят ферзь и слон?</h3>
+        <p>Они оба атакуют поле f7. Сначала защититесь от мата, а затем продолжайте развитие фигур.</p>
+      </div>
+      <div class="game-notation">
+        <h3>Запись партии</h3>
+        <div class="moves-list" data-report-moves aria-label="Выбрать ход учебной партии">
+        </div>
+      </div>
+    </section>
+  </div>
+  <section class="takeaway">
+    <div>
+      <h2>Сначала угроза.<br>Потом свой план.</h2>
+    </div>
+    <div>
+      <p>Перед ходом спросите себя: «Что соперник сделает, если я не буду защищаться?» Особенно внимательно проверьте шахи, взятия и угрозы мата.</p>
+      <p class="quiet-note">Это учебный материал, а не результат новой генерации ИИ. Ваша партия может содержать совсем другие идеи.</p>
+    </div>
+  </section>
+  <noscript>
+    <div class="inline-notice">Запись примера: 1. e4 e5 2. Bc4 Nc6 3. Qh5 Nf6? 4. Qxf7#. На третьем ходу чёрные могли защититься ходом g6. Для переключения позиций включите JavaScript.</div>
+  </noscript>
+</div>
+</main>
+    <footer class="site-footer wrap">
+      <a class="wordmark" href="/neurochessai-demo/">NeuroChess<span>AI</span>
+      </a>
+      <p>Понимать свою игру.<br>Делать следующий ход увереннее.</p>
+      <div class="footer-links">
+        <a href="/neurochessai-demo/example/">Учебный пример</a>
+        <a href="/neurochessai-demo/analyze/">Загрузить партию</a>
+        <span>Предпросмотр сайта. Оплата пока недоступна.</span>
+      </div>
+    </footer>
+    <svg class="svg-definitions" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <defs>
+        <symbol id="piece-p" viewBox="0 0 64 64">
+          <circle cx="32" cy="17" r="8"/>
+          <path d="M26 25h12l-3 13 8 12H21l8-12z"/>
+          <path d="M20 49h24v6H20z"/>
+        </symbol>
+        <symbol id="piece-r" viewBox="0 0 64 64">
+          <path d="M17 10h7v8h5v-8h6v8h5v-8h7v18l-6 5 2 16H21l2-16-6-5z"/>
+          <path d="M18 49h28v6H18zM23 29h18"/>
+        </symbol>
+        <symbol id="piece-n" viewBox="0 0 64 64">
+          <path d="m24 9 9 4 9-1 4 13-9 9-7-3-6 7 18 6 3 11H17l3-12 7-16-12 5-4-7 12-12z"/>
+          <path d="m29 19 4 1M16 49h29"/>
+        </symbol>
+        <symbol id="piece-b" viewBox="0 0 64 64">
+          <circle cx="32" cy="8" r="3"/>
+          <path d="M32 12c-5 5-12 9-12 16 0 5 5 8 8 10l-6 11h20l-6-11c3-2 8-5 8-10 0-7-7-11-12-16z"/>
+          <path d="m35 20-7 10M18 49h28v6H18z"/>
+        </symbol>
+        <symbol id="piece-q" viewBox="0 0 64 64">
+          <path d="m14 20 9 10 9-15 9 15 9-10-8 25H22zM22 45h20l4 10H18z"/>
+          <circle cx="13" cy="17" r="3"/>
+          <circle cx="32" cy="12" r="3"/>
+          <circle cx="51" cy="17" r="3"/>
+          <path d="M23 39h18M20 49h24"/>
+        </symbol>
+        <symbol id="piece-k" viewBox="0 0 64 64">
+          <path d="M32 5v15M26 10h12M24 36c-10-6-8-17-1-17 5 0 7 5 9 7 2-2 4-7 9-7 7 0 9 11-1 17l2 12H22zM20 48h24l3 7H17z"/>
+          <path d="M24 36h16M24 42h16"/>
+        </symbol>
+      </defs>
+    </svg>
+    <script type="application/json" id="demo-data">{"alternative": {"comment": "\u041f\u0435\u0448\u043a\u0430 \u043f\u0435\u0440\u0435\u043a\u0440\u044b\u0432\u0430\u0435\u0442 \u0434\u0438\u0430\u0433\u043e\u043d\u0430\u043b\u044c h5\u2013f7 \u0438 \u043d\u0430\u043f\u0430\u0434\u0430\u0435\u0442 \u043d\u0430 \u0444\u0435\u0440\u0437\u044f.", "fen": "r1bqkbnr/pppp1p1p/2n3p1/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR w KQkq - 0 4", "label": "3\u2026 g6"}, "headers": {"black": "\u0427\u0451\u0440\u043d\u044b\u0435", "result": "1-0", "white": "\u0411\u0435\u043b\u044b\u0435"}, "initial_fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1", "move_count": 7, "moves": [{"comment": "", "fen": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1", "kind": "normal", "move_number": 1, "san": "e4", "side": "white"}, {"comment": "", "fen": "rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2", "kind": "normal", "move_number": 1, "san": "e5", "side": "black"}, {"comment": "", "fen": "rnbqkbnr/pppp1ppp/8/4p3/2B1P3/8/PPPP1PPP/RNBQK1NR b KQkq - 1 2", "kind": "normal", "move_number": 2, "san": "Bc4", "side": "white"}, {"comment": "", "fen": "r1bqkbnr/pppp1ppp/2n5/4p3/2B1P3/8/PPPP1PPP/RNBQK1NR w KQkq - 2 3", "kind": "normal", "move_number": 2, "san": "Nc6", "side": "black"}, {"comment": "", "fen": "r1bqkbnr/pppp1ppp/2n5/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR b KQkq - 3 3", "kind": "normal", "move_number": 3, "san": "Qh5", "side": "white"}, {"comment": "3\u2026\u041af6 \u043e\u0441\u0442\u0430\u0432\u043b\u044f\u0435\u0442 \u043f\u0435\u0448\u043a\u0443 f7 \u043f\u043e\u0434 \u0434\u0432\u043e\u0439\u043d\u044b\u043c \u043d\u0430\u043f\u0430\u0434\u0435\u043d\u0438\u0435\u043c \u0444\u0435\u0440\u0437\u044f \u0438 \u0441\u043b\u043e\u043d\u0430. \u0411\u0435\u043b\u044b\u0435 \u043c\u043e\u0433\u0443\u0442 \u0441\u044b\u0433\u0440\u0430\u0442\u044c \u0424xf7#. \u0425\u043e\u0434 3\u2026g6 \u043f\u0435\u0440\u0435\u043a\u0440\u044b\u0432\u0430\u0435\u0442 \u0434\u0438\u0430\u0433\u043e\u043d\u0430\u043b\u044c \u0444\u0435\u0440\u0437\u044f h5\u2013f7 \u0438 \u043e\u0434\u043d\u043e\u0432\u0440\u0435\u043c\u0435\u043d\u043d\u043e \u043d\u0430\u043f\u0430\u0434\u0430\u0435\u0442 \u043d\u0430 \u0444\u0435\u0440\u0437\u044f. \u042d\u0442\u043e \u0443\u0447\u0435\u0431\u043d\u044b\u0439 \u043f\u0440\u0438\u043c\u0435\u0440, \u043d\u0435 \u0440\u0435\u0437\u0443\u043b\u044c\u0442\u0430\u0442 \u0418\u0418.", "fen": "r1bqkb1r/pppp1ppp/2n2n2/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR w KQkq - 4 4", "kind": "mistake", "move_number": 3, "san": "Nf6", "side": "black"}, {"comment": "\u0424xf7#: \u043a\u043e\u0440\u043e\u043b\u044e \u043d\u0435\u043a\u0443\u0434\u0430 \u0443\u0439\u0442\u0438, \u0430 \u0444\u0435\u0440\u0437\u044f \u0437\u0430\u0449\u0438\u0449\u0430\u0435\u0442 \u0441\u043b\u043e\u043d c4. \u0428\u0430\u0445 \u0437\u0430\u043a\u0440\u044b\u0442\u044c \u0438\u043b\u0438 \u0443\u0441\u0442\u0440\u0430\u043d\u0438\u0442\u044c \u043d\u0435\u043b\u044c\u0437\u044f.", "fen": "r1bqkb1r/pppp1Qpp/2n2n2/4p3/2B1P3/8/PPPP1PPP/RNB1K1NR b KQkq - 0 4", "kind": "mate", "move_number": 4, "san": "Qxf7#", "side": "white"}], "movetext": "1. e4 e5 2. Bc4 Nc6 3. Qh5 Nf6 4. Qxf7#", "ok": true, "pgn": "1. e4 e5 2. Bc4 Nc6 3. Qh5 Nf6 4. Qxf7# 1-0", "side": "black", "title": "\u041d\u0435 \u043f\u0440\u043e\u043f\u0443\u0441\u0442\u0438\u0442\u044c \u0443\u0433\u0440\u043e\u0437\u0443 \u043d\u0430 f7"}</script>
+  </body>
+</html>

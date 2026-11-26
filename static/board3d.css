@@ -1,0 +1,14 @@
+/* Progressive enhancement: the accessible DOM position survives unavailable WebGL. */
+.studio-board-mount{aspect-ratio:1.15}
+.studio-board-mount .board-frame{position:absolute;inset:0 auto auto 50%;width:calc(100% / 1.15);transform:translateX(-50%)}
+.studio-board-mount .board-3d-canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:0;transition:opacity .22s ease}
+.studio-board-mount.board-3d-ready .board-3d-canvas{opacity:1}
+.studio-board-mount.board-3d-ready .board-frame{opacity:0;box-shadow:none!important}
+.studio-board-mount.board-3d-ready .board-arrow,.studio-board-mount.board-3d-ready .board-arrows{opacity:0}
+@media(prefers-reduced-motion:reduce){.studio-board-mount .board-3d-canvas{transition:none}}
+
+/* A restrained pool of warm studio light under the physical board. No perpetual GPU loop. */
+.studio-board-mount::before{content:"";position:absolute;inset:14% 4% 6%;border-radius:50%;background:radial-gradient(ellipse,rgba(192,145,78,.13),rgba(27,47,36,.08) 53%,transparent 72%);pointer-events:none}
+/* GPU canvas stays unfiltered so idle compositing cannot discard its last good frame. */
+.studio-board-mount .board-3d-canvas{filter:none}
+@media(prefers-reduced-motion:reduce){.studio-board-mount::before{transition:none}}

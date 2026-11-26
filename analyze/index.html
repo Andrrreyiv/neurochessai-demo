@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#101510">
+    <meta name="robots" content="noindex, nofollow">
+    <link rel="stylesheet" href="/neurochessai-demo/static/demo.css">
+    <meta name="description" content="NeuroChessAI: понятный разбор шахматных партий. Посмотрите ключевые моменты на доске и узнайте, как играть сильнее.">
+    <title>Подготовить партию · NeuroChessAI</title>
+    <link rel="stylesheet" href="/neurochessai-demo/static/site.css">
+    <link rel="stylesheet" href="/neurochessai-demo/static/brand.css">
+    <link rel="stylesheet" href="/neurochessai-demo/static/motion.css">
+    <link rel="stylesheet" href="/neurochessai-demo/static/atelier.css">
+    <link rel="stylesheet" href="/neurochessai-demo/static/atelier-motion.css">
+    
+    <script src="/neurochessai-demo/static/motion.js" defer></script>
+    <script src="/neurochessai-demo/static/site.js" defer>
+    </script>
+    
+  </head>
+  <body class="page-analyze">
+    <a class="skip-link" href="#main">Перейти к содержимому</a>
+    <header class="site-header wrap">
+      <a class="wordmark" href="/neurochessai-demo/" aria-label="NeuroChessAI, главная">NeuroChess<span>AI</span>
+      </a>
+      <nav class="main-nav" aria-label="Основная навигация">
+        
+        <a href="/neurochessai-demo/example/" >Пример разбора</a>
+        <a href="/neurochessai-demo/#pricing">Тарифы</a>
+        <a class="nav-action" href="/neurochessai-demo/analyze/" aria-current="page">Добавить партию <svg class="arrow-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg>
+        </a>
+      </nav>
+    </header>
+    <nav class="mobile-nav wrap" aria-label="Быстрые ссылки">
+      <a href="/neurochessai-demo/example/">Пример разбора</a>
+      <a href="/neurochessai-demo/#pricing">Тарифы</a>
+    </nav>
+    <aside class="demo-notice wrap" aria-label="Ограничения демо">
+      <strong>Демо сайта</strong><span>Доступен учебный разбор. Проверка своих партий, ИИ и оплата отключены.</span>
+    </aside>
+    <main id="main">
+<div class="workspace wrap">
+  <div class="page-heading">
+    <div>
+      <a class="back-link" href="/neurochessai-demo/">← На главную</a>
+      <h1>Ваша партия</h1>
+      <p>Демонстрация формы. Проверка своей партии пока отключена.</p>
+    </div>
+    <a class="text-link" href="/neurochessai-demo/example/">Как выглядит разбор <span aria-hidden="true">↗</span>
+    </a>
+  </div>
+  <div class="analyze-grid">
+    <section class="form-panel" aria-label="Загрузка партии">
+      <div class="source-tabs" role="tablist" aria-label="Способ загрузки">
+        <button type="button" role="tab" id="tab-pgn" aria-controls="source-pgn" aria-selected="true" data-source="pgn">Текст PGN</button>
+        <button type="button" role="tab" id="tab-link" aria-controls="source-link" aria-selected="false" tabindex="-1" data-source="link">Ссылка</button>
+        <button type="button" role="tab" id="tab-photo" aria-controls="source-photo" aria-selected="false" tabindex="-1" data-source="photo">Фото записи</button>
+      </div>
+      <div id="source-pgn" role="tabpanel" aria-labelledby="tab-pgn" class="source-panel">
+        <noscript><p class="inline-notice">Для знакомства с формой включите JavaScript. В демо запись никуда не отправляется.</p></noscript>
+        <form id="pgn-form" method="post" action="/neurochessai-demo/analyze/" data-static-demo="true" novalidate>
+          <fieldset class="script-controls" data-script-controls disabled>
+          <div class="label-row">
+            <label for="pgn-text">Ходы партии в формате PGN</label>
+            <button type="button" class="subtle-button" id="fill-example">Вставить пример</button>
+          </div>
+          <textarea id="pgn-text" rows="9" maxlength="100000" spellcheck="false" placeholder="1. e4 e5 2. Nf3 Nc6 3. Bc4…" aria-describedby="pgn-help"></textarea>
+          <p class="field-help" id="pgn-help">Скопируйте запись с шахматной платформы. Можно оставить заголовки с именами игроков.</p>
+          <fieldset class="side-choice">
+            <legend>За какую сторону вы играли?</legend>
+            <div class="side-options">
+              <label>
+                <input type="radio" name="player-side" value="white" checked>
+                <span>
+                  <i class="piece-dot white-dot" aria-hidden="true">
+                  </i>Белые</span>
+              </label>
+              <label>
+                <input type="radio" name="player-side" value="black">
+                <span>
+                  <i class="piece-dot black-dot" aria-hidden="true">
+                  </i>Чёрные</span>
+              </label>
+            </div>
+            <p class="field-help">Выбор стороны показан для знакомства с формой.</p>
+          </fieldset>
+          <div class="file-row">
+            <label class="file-button" for="pgn-file">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M8 3H4v18h16V8l-5-5H8m6 0v6h6M8 13h8M8 17h5"/>
+              </svg>Открыть файл .pgn</label>
+            <input id="pgn-file" type="file" accept=".pgn,.txt,text/plain" class="visually-hidden">
+            <span id="draft-note" class="field-help">Черновик хранится только на этом устройстве до 7 дней.</span>
+            <button type="button" class="subtle-button" id="clear-draft">Удалить черновик</button>
+          </div>
+          <div class="form-bottom">
+            <p>Запись остаётся в браузере.<br>Проверка и ИИ-разбор отключены.</p>
+            <button class="button primary" type="submit" id="validate-button" disabled>Проверка недоступна в демо
+            </button>
+          </div>
+          </fieldset>
+        </form>
+      </div>
+      <div id="source-link" role="tabpanel" aria-labelledby="tab-link" class="source-panel" hidden>
+        <label for="game-link">Ссылка на партию</label>
+        <input type="url" id="game-link" placeholder="https://lichess.org/…" autocomplete="off">
+        <p class="field-help">Ссылка на одну партию Lichess или Chess.com.</p>
+        <div class="inline-notice">
+          <strong>Импорт ссылок пока не подключён</strong>
+          <p>Ссылка останется только в этом окне. Для знакомства с форматом можно открыть учебный разбор.</p>
+        </div>
+        <button type="button" class="button secondary" data-go-pgn>Перейти к PGN →</button>
+      </div>
+      <div id="source-photo" role="tabpanel" aria-labelledby="tab-photo" class="source-panel" hidden>
+        <div class="photo-drop">
+          <svg class="upload-icon" viewBox="0 0 32 32" aria-hidden="true">
+            <path d="M6 21v6h20v-6M16 22V5m-7 7 7-7 7 7"/>
+          </svg>
+          <h2>Фотографии бланка</h2>
+          <p>Весь лист целиком, при хорошем освещении.<br>Можно выбрать несколько страниц.</p>
+          <label class="button secondary" for="photo-files">Выбрать фотографии</label>
+          <input id="photo-files" type="file" accept="image/jpeg,image/png,image/webp" multiple class="visually-hidden">
+          <span>JPG, PNG или WebP · до 10 МБ на фото · до 8 фото</span>
+        </div>
+        <div id="photo-previews" class="photo-previews" aria-live="polite">
+        </div>
+        <div class="inline-notice">
+          <strong>Это предварительный просмотр</strong>
+          <p>Фотографии остаются на вашем устройстве. Распознавание ходов и отправка на сервер пока не подключены.</p>
+        </div>
+      </div>
+      <div id="form-status" class="form-status" role="status" aria-live="polite" hidden>
+      </div>
+    </section>
+    <aside class="preparation-aside">
+      <h2>Хороший разбор начинается<br>с точной записи</h2>
+      <p>В рабочей версии перед разбором можно будет проверить и воспроизвести запись на доске.</p>
+      <ol class="preparation-list">
+        <li>
+          <span>Запись партии</span>
+          <small>PGN с ходами в правильном порядке</small>
+        </li>
+        <li>
+          <span>Проверка на доске</span>
+          <small>В демо доступна только учебная партия</small>
+        </li>
+        <li>
+          <span>Готовность к разбору</span>
+          <small>Анализ и оплата появятся после запуска сайта</small>
+        </li>
+      </ol>
+      <a href="/neurochessai-demo/example/" class="example-aside-link">
+        <span>Пока можно изучить пример</span>
+        <strong>Почему 3… Nf6 пропускает мат <span aria-hidden="true">↗</span>
+        </strong>
+      </a>
+    </aside>
+  </div>
+  <section id="validation-result" class="validation-result" hidden tabindex="-1">
+    <div class="result-heading">
+      <div>
+        <span class="success-label">Запись проверена</span>
+        <h2>Все ходы на доске</h2>
+        <p id="validation-summary">
+        </p>
+      </div>
+      <span class="neutral-label">Проверка записи, без ИИ-анализа</span>
+    </div>
+    <div class="validation-grid">
+      <div>
+        <div class="board-frame compact-board">
+          <div class="chess-board" data-validated-board role="img" aria-label="Проверенная шахматная партия">
+          </div>
+        </div>
+        <div class="board-controls">
+          <button type="button" data-validation-prev aria-label="Предыдущий ход">←</button>
+          <span data-validation-label>Начальная позиция</span>
+          <button type="button" data-validation-next aria-label="Следующий ход">→</button>
+        </div>
+      </div>
+      <div>
+        <h3>Ходы партии</h3>
+        <div class="moves-list" data-validation-moves aria-label="Выбрать ход">
+        </div>
+        <div class="inline-notice">
+          <strong>Запись готова</strong>
+          <p>Проверка подтвердила законность ходов. Оценки позиций и новый ИИ-отчёт пока не формируются.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+</main>
+    <footer class="site-footer wrap">
+      <a class="wordmark" href="/neurochessai-demo/">NeuroChess<span>AI</span>
+      </a>
+      <p>Понимать свою игру.<br>Делать следующий ход увереннее.</p>
+      <div class="footer-links">
+        <a href="/neurochessai-demo/example/">Учебный пример</a>
+        <a href="/neurochessai-demo/analyze/">Загрузить партию</a>
+        <span>Предпросмотр сайта. Оплата пока недоступна.</span>
+      </div>
+    </footer>
+    <svg class="svg-definitions" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <defs>
+        <symbol id="piece-p" viewBox="0 0 64 64">
+          <circle cx="32" cy="17" r="8"/>
+          <path d="M26 25h12l-3 13 8 12H21l8-12z"/>
+          <path d="M20 49h24v6H20z"/>
+        </symbol>
+        <symbol id="piece-r" viewBox="0 0 64 64">
+          <path d="M17 10h7v8h5v-8h6v8h5v-8h7v18l-6 5 2 16H21l2-16-6-5z"/>
+          <path d="M18 49h28v6H18zM23 29h18"/>
+        </symbol>
+        <symbol id="piece-n" viewBox="0 0 64 64">
+          <path d="m24 9 9 4 9-1 4 13-9 9-7-3-6 7 18 6 3 11H17l3-12 7-16-12 5-4-7 12-12z"/>
+          <path d="m29 19 4 1M16 49h29"/>
+        </symbol>
+        <symbol id="piece-b" viewBox="0 0 64 64">
+          <circle cx="32" cy="8" r="3"/>
+          <path d="M32 12c-5 5-12 9-12 16 0 5 5 8 8 10l-6 11h20l-6-11c3-2 8-5 8-10 0-7-7-11-12-16z"/>
+          <path d="m35 20-7 10M18 49h28v6H18z"/>
+        </symbol>
+        <symbol id="piece-q" viewBox="0 0 64 64">
+          <path d="m14 20 9 10 9-15 9 15 9-10-8 25H22zM22 45h20l4 10H18z"/>
+          <circle cx="13" cy="17" r="3"/>
+          <circle cx="32" cy="12" r="3"/>
+          <circle cx="51" cy="17" r="3"/>
+          <path d="M23 39h18M20 49h24"/>
+        </symbol>
+        <symbol id="piece-k" viewBox="0 0 64 64">
+          <path d="M32 5v15M26 10h12M24 36c-10-6-8-17-1-17 5 0 7 5 9 7 2-2 4-7 9-7 7 0 9 11-1 17l2 12H22zM20 48h24l3 7H17z"/>
+          <path d="M24 36h16M24 42h16"/>
+        </symbol>
+      </defs>
+    </svg>
+    
+  </body>
+</html>
